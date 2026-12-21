@@ -364,9 +364,9 @@ class TestDataFrameWriteCSV:
                 A=[1.1, 2.2, 3.3],
                 B=['aa', 'bb', 'cc'],
                 C=[
-                    np.datetime64('2024-01-16T10:05:28.537'),
-                    np.datetime64('2024-01-16T10:05:29.735'),
-                    np.datetime64('2024-01-16T10:05:30.935'),
+                    np.datetime64('2024-01-16T10:05:28.537', 'ms'),
+                    np.datetime64('2024-01-16T10:05:29.735', 'ms'),
+                    np.datetime64('2024-01-16T10:05:30.935', 'ms'),
                 ],
             )
         )
@@ -387,6 +387,7 @@ class TestDataFrameWriteCSV:
             header=[0, 1],
         )
         actual = quantify(actual, level=-1)
+        actual['C'] = actual['C'].astype('datetime64[ms]')
 
         tm.assert_frame_equal(actual, df)
 
@@ -429,6 +430,7 @@ class TestDataFrameWriteCSV:
         # load data from written file
         actual = pd.read_csv(path, header=[0, 1])
         actual = quantify(actual, level=-1)
+        # actual = actual.pint.quantiy(level=-1)
 
         tm.assert_frame_equal(df, actual)
 

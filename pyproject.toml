@@ -1,46 +1,51 @@
-[tool.poetry]
+[project]
 name = "rdmlibpy"
 version = "0.2.28"
 description = ""
-authors = ["thaeber <thomas.haeber@kit.edu>"]
 readme = "README.md"
-packages = [
-    { include = "rdmlibpy", from = "src" },
+authors = [
+    { name = "thaeber", email = "40823270+thaeber@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "brukeropus>=1.4.3",
+    "dask>=2026.11.0",
+    "davislib",
+    "h5netcdf[h5py]>=1.9.0",
+    "netcdf4>=1.7.6",
+    "numpy>=2.5.5",
+    "omegaconf>=2.4.0",
+    "pandas>=3.1.2",
+    "pint-pandas>=0.8.0",
+    "pint-xarray>=0.6.1",
+    "pydantic>=2.14.4",
+    "python-dateutil>=4.0.0",
+    "scikit-image>=0.26.0",
+    "tables>=3.11.1",
+    "xarray>=2026.12.0",
 ]
 
-
-[tool.poetry.dependencies]
-python = ">=3.10,<4.0.0"
-brukeropus = ">=1.1"
-dask = ">=2025.2"
-davislib = {git = "https://github.com/thaeber/davislib.git"}
-h5netcdf = ">=1.4"
-netcdf4 = ">=1.7"
-numpy = ">=1.26"
-omegaconf = ">=2.3"
-pandas = ">=2.2"
-pint-pandas = ">=0.7"
-pint-xarray = ">=0.4"
-pydantic = ">=2.5"
-python-dateutil = ">=2.8"
-scikit-image = ">=0.25"
-tables = ">=3.9"
-xarray = ">=2024.10.0"
-
-
-[tool.poetry.group.dev.dependencies]
-pytest = ">=7.4"
-bump-my-version = ">=0.20"
-pandas-stubs = ">=2.2"
-pytest-watcher = ">=0.4"
-git-changelog = ">=2.5"
-pre-commit = ">=3.7"
-matplotlib = ">=3.9"
-pytest-testmon = "^2.1.3"
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "bump-my-version>=1.8.8",
+    "git-changelog>=2.13.1",
+    "matplotlib>=3.11.2",
+    "pre-commit>=4.7.0",
+    "pytest-testmon>=2.4.2",
+    "pytest-watcher>=0.6.3",
+]
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.12.10,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.ruff.format]
+# Prefer single quotes over double quotes.
+quote-style = "single"
+
+[tool.black]
+skip-string-normalization = true
 
 [tool.bumpversion]
 current_version = "0.2.28"
@@ -76,5 +81,8 @@ provider = "github"
 sections = "fix,feat,refactor,chore,style,build"
 template = "angular"
 
-[tool.black]
-skip-string-normalization=true
+[tool.uv.sources]
+davislib = { git = "https://github.com/thaeber/davislib.git", tag = "v0.2.6" }
+
+
+

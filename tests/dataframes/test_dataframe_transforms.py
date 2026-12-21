@@ -624,7 +624,7 @@ class TestDataFrameAsType:
         assert isinstance(result, pd.DataFrame)
         assert result['A'].dtype == 'float64'
         assert result['B'].dtype == 'float64'
-        assert result['C'].dtype == 'object'
+        assert result['C'].dtype == 'str'
         assert result.equals(
             pd.DataFrame(
                 {

@@ -189,7 +189,8 @@ class DataFrameWriteCSV(Writer):
         # promote units to multi-index header
         match kwargs.pop('units', self.units):
             case 'auto':
-                if not source.select_dtypes('pint[]').empty:  # type: ignore
+                pint_cols = source.loc[:, source.dtypes.map(lambda dtype: isinstance(dtype, pint_pandas.PintType))]
+                if not pint_cols.empty:  # type: ignore
                     source = dequantify(source)
             case 'dequantify':
                 source = dequantify(source)

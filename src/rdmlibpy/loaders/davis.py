@@ -35,4 +35,4 @@ class DavisImageSetLoader(Loader):
             return xr.concat(data, dim='file')
 
     def open_image_set(self, path: Path, **kwargs):
-        return xr.open_dataset(path, engine=dl.DavisBackend, **kwargs)
+        return xr.open_dataset(str(path), engine=dl.DavisBackend, **kwargs)

@@ -30,5 +30,5 @@ class TestMksFTIRLoader:
         # assert df.columns[0] == 'timestamp'  # type: ignore
         # assert df.columns[1] == 'Spectrum'
         assert 'timestamp' in df.columns
-        assert df['timestamp'].dtype == np.dtype('<M8[ns]')  # type: ignore
+        assert df['timestamp'].dtype == np.dtype('<M8[us]')  # type: ignore
         assert df['timestamp'].iloc[0] == np.datetime64('2024-01-16T10:05:21')

@@ -31,7 +31,7 @@ class TestChannelEurothermLoggerLoader:
         assert isinstance(df, pd.DataFrame)
         assert len(df) == 8276  # type: ignore
         assert list(df.columns) == ['timestamp', 'temperature']
-        assert df['timestamp'].dtype == np.dtype('<M8[ns]')  # type: ignore
+        assert df['timestamp'].dtype == np.dtype('<M8[us]')  # type: ignore
         assert df['timestamp'].iloc[0] == np.datetime64('2024-01-18T08:49:01.551')
         assert df['timestamp'].iloc[-1] == np.datetime64('2024-01-18T09:28:01.359')
 
@@ -59,6 +59,6 @@ class TestChannelEurothermLoggerLoaderV1_1:
         assert isinstance(df, pd.DataFrame)
         assert len(df) == 10  # type: ignore
         assert list(df.columns) == ['timestamp', 'temperature', 'power']
-        assert df['timestamp'].dtype == np.dtype('<M8[ns]')  # type: ignore
+        assert df['timestamp'].dtype == np.dtype('<M8[us]')  # type: ignore
         assert df['timestamp'].iloc[0] == np.datetime64('2024-06-21T11:25:47.231')
         assert df['timestamp'].iloc[-1] == np.datetime64('2024-06-21T11:25:49.599')
