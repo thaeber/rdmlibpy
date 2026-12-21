@@ -1,5 +1,4 @@
-from typing import Any, Dict
-
+from typing import Any
 
 from ...dataframes.dataframes_io import DataFrameReadCSVBase, ParseDatesType
 
@@ -12,7 +11,7 @@ class ChannelEurothermLoggerLoader(DataFrameReadCSVBase):
     separator: str = ';'
     parse_dates: ParseDatesType = ['timestamp']
     date_format: str = 'ISO8601'
-    options: Dict[str, Any] = dict(
+    options: dict[str, Any] = dict(
         names=['timestamp', 'temperature'],
     )
 
@@ -25,7 +24,7 @@ class ChannelEurothermLoggerLoaderV1_1(DataFrameReadCSVBase):
     separator: str = ';'
     parse_dates: ParseDatesType = ['timestamp']
     date_format: str = 'ISO8601'
-    options: Dict[str, Any] = dict(
+    options: dict[str, Any] = dict(
         header='infer',
         # names=['timestamp', 'temperature', 'power'],
     )

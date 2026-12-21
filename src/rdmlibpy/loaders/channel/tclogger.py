@@ -1,5 +1,4 @@
-from typing import Any, Dict
-
+from typing import Any
 
 from ...dataframes.dataframes_io import DataFrameReadCSVBase, ParseDatesType
 
@@ -12,6 +11,6 @@ class ChannelTCLoggerLoader(DataFrameReadCSVBase):
     separator: str = ';'
     parse_dates: ParseDatesType = ['timestamp']
     date_format: str = 'ISO8601'
-    options: Dict[str, Any] = dict(
+    options: dict[str, Any] = dict(
         header='infer',
     )

@@ -5,9 +5,9 @@ from .channel.eurotherm import (
     ChannelEurothermLoggerLoaderV1_1,
 )
 from .channel.tclogger import ChannelTCLoggerLoader
+from .davis import DavisImageSetLoader
 from .hiden_rga import HidenRGALoader
 from .mks_ftir import MksFTIRLoader
-from .davis import DavisImageSetLoader
 
 register(BrukerOpusLoader())
 register(ChannelEurothermLoggerLoader())

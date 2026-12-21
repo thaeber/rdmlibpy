@@ -1,4 +1,4 @@
-from typing import Dict, List, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 
 import numpy as np
 import pandas as pd
@@ -13,7 +13,7 @@ class SelectColumns(Transform):
     def run(
         self,
         source: pd.DataFrame,
-        select: None | str | List[str] | Dict[str, str] = None,
+        select: None | str | list[str] | dict[str, str] = None,
     ):
         if isinstance(select, str):
             return source[[select]]

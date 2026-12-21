@@ -1,7 +1,7 @@
 import logging
 import textwrap
 from pathlib import Path
-from typing import Any, Dict, List, Literal, Optional, cast
+from typing import Any, Literal, cast
 
 import numpy as np
 import pandas as pd
@@ -16,18 +16,18 @@ from ..process import Cache, Loader, Writer
 
 logger = logging.getLogger(__name__)
 
-ParseDatesType = None | List[str] | Dict[str, List[str]]
+ParseDatesType = None | list[str] | dict[str, list[str]]
 
 
 class DataFrameReadCSVBase(Loader):
     decimal: str = '.'
     separator: str = ','
-    options: Dict[str, Any] = pydantic.Field(default_factory=dict)  # type: ignore
+    options: dict[str, Any] = pydantic.Field(default_factory=dict)  # type: ignore
     concatenate: bool = True
     date_format: str = 'ISO8601'
     parse_dates: ParseDatesType = None
     encoding: str = 'utf-8'
-    thousands: Optional[str] = None
+    thousands: str | None = None
 
     def run(self, source: FilePath | ReadCsvBuffer, **kwargs):
         if isinstance(source, FilePath):
@@ -89,7 +89,7 @@ class DataFrameReadCSVBase(Loader):
         return df
 
     def _parse_dates_joining_columns(
-        self, df: pd.DataFrame, target_name: str, column_names: List[str]
+        self, df: pd.DataFrame, target_name: str, column_names: list[str]
     ):
         def join_columns(column_names):
             return df[column_names].astype(str).agg(' '.join, axis=1)
@@ -131,7 +131,7 @@ class DataFrameReadCSV(DataFrameReadCSVBase):
     name: str = 'dataframe.read.csv'
 
 
-IndexHandling = bool | Literal['reset-named'] | Literal['reset']
+IndexHandling = Literal['reset-named', 'reset'] | bool
 UnitHandling = Literal['auto', 'keep-units', 'dequantify']
 AttributesHandling = Literal['auto', 'discard']
 
@@ -143,8 +143,8 @@ class DataFrameWriteCSV(Writer):
     decimal: str = '.'
     separator: str = ','
     index: IndexHandling = 'reset-named'
-    options: Dict[str, Any] = pydantic.Field(default_factory=dict)  # type: ignore
-    date_format: Optional[str] = r'%Y-%m-%dT%H:%M:%S.%f'
+    options: dict[str, Any] = pydantic.Field(default_factory=dict)  # type: ignore
+    date_format: str | None = r'%Y-%m-%dT%H:%M:%S.%f'
     units: UnitHandling = 'auto'
     attributes: AttributesHandling = 'auto'
 
@@ -176,7 +176,7 @@ class DataFrameWriteCSV(Writer):
         **kwargs,
     ):
         # setup options for write_csv
-        write_csv_options: Dict[str, Any] = dict(
+        write_csv_options: dict[str, Any] = dict(
             sep=self.separator,
             decimal=self.decimal,
             date_format=self.date_format,

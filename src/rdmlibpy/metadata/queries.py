@@ -1,4 +1,5 @@
-from typing import Any, Callable, Dict, List, Sequence
+from collections.abc import Callable, Sequence
+from typing import Any
 
 from .metadata import MetadataDict, MetadataNode
 
@@ -49,13 +50,13 @@ class MetadataQuery:
             if predicate(node):
                 yield node
 
-    def keys(self) -> List[str] | List[int]:
+    def keys(self) -> list[str] | list[int]:
         return [key for key, _ in self._node.items() if self._key_is_valid(key)]
 
-    def values(self) -> List[Any]:
+    def values(self) -> list[Any]:
         return [value for key, value in self._node.items() if self._key_is_valid(key)]
 
-    def kvdict(self) -> Dict[str, Any]:
+    def kvdict(self) -> dict[str, Any]:
         return {
             key: value for key, value in self._node.items() if self._key_is_valid(key)
         }

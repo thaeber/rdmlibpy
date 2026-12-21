@@ -1,4 +1,5 @@
 <!-- insertion marker -->
+
 <a name="v0.2.28"></a>
 
 ## [v0.2.28](https://github.com/thaeber/rdmlibpy/compare/v0.2.27...v0.2.28) (2026-03-10)
@@ -489,4 +490,3 @@
 <a name="v0.1.1"></a>
 
 ## [v0.1.1](https://github.com/thaeber/rdmlibpy/compare/b6e05adfa1b72a75295601854b5caaedc1876993...v0.1.1) (2024-04-01)
-

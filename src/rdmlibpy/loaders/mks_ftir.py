@@ -1,5 +1,4 @@
-from typing import Any, Dict
-
+from typing import Any
 
 from ..dataframes.dataframes_io import DataFrameReadCSVBase, ParseDatesType
 
@@ -12,6 +11,6 @@ class MksFTIRLoader(DataFrameReadCSVBase):
     separator: str = '\t'
     parse_dates: ParseDatesType = {'timestamp': ['Date', 'Time']}
     date_format: str = '%d.%m.%Y %H:%M:%S,%f'
-    options: Dict[str, Any] = dict(
+    options: dict[str, Any] = dict(
         header='infer',
     )

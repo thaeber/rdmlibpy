@@ -2,25 +2,21 @@
 from __future__ import annotations
 
 import collections.abc
+from collections.abc import Mapping, Sequence
 from os import PathLike
 from pathlib import Path
 from typing import (
     Any,
     ByteString,
     Generic,
-    Mapping,
-    Optional,
-    Sequence,
-    Type,
     TypeVar,
-    Union,
 )
 
 from omegaconf import OmegaConf
 
 
 # %%
-def _get_type_of(class_or_object: Any) -> Type[Any]:
+def _get_type_of(class_or_object: Any) -> type[Any]:
     type_ = class_or_object
     if not isinstance(type_, type):
         type_ = type(class_or_object)
@@ -28,12 +24,12 @@ def _get_type_of(class_or_object: Any) -> Type[Any]:
     return type_
 
 
-T = TypeVar('T', bound=Union[Mapping[str, Any], Sequence[Any]])
+T = TypeVar('T', bound=Mapping[str, Any] | Sequence[Any])
 
 
 class MetadataNode(Generic[T]):
-    def __init__(self, parent: Optional['MetadataNode'], container: T):
-        self._parent: Optional[MetadataNode] = parent
+    def __init__(self, parent: MetadataNode | None, container: T):
+        self._parent: MetadataNode | None = parent
         self._container: T = container
 
     @property
@@ -42,7 +38,7 @@ class MetadataNode(Generic[T]):
 
     @staticmethod
     def _wrap_container(
-        parent: Optional[MetadataNode], container: Mapping[str, Any] | Sequence[Any]
+        parent: MetadataNode | None, container: Mapping[str, Any] | Sequence[Any]
     ) -> MetadataNode:
         if isinstance(container, Mapping):
             return MetadataDict(parent, container)
@@ -63,7 +59,7 @@ class MetadataNode(Generic[T]):
             return False
 
     @staticmethod
-    def _get_child_node_impl(parent: Optional[MetadataNode], item: Any):
+    def _get_child_node_impl(parent: MetadataNode | None, item: Any):
         if isinstance(item, (str, ByteString)):
             return item
         if isinstance(item, Mapping):

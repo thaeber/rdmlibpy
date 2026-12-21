@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import abc
-from typing import Any, Dict, Optional
+from typing import Any
 
 import pydantic
 
@@ -50,13 +50,13 @@ class ProcessBase(pydantic.BaseModel, abc.ABC):
 
 class ProcessNode(pydantic.BaseModel):
     runner: ProcessBase
-    parent: Optional[ProcessNode] = None
-    params: Dict[str, ProcessParam] = {}
+    parent: ProcessNode | None = None
+    params: dict[str, ProcessParam] = {}
 
     @pydantic.field_validator('params', mode='before')
     @classmethod
-    def validate_node_params(cls, params: dict) -> Dict[str, ProcessParam]:
-        result: Dict[str, ProcessParam] = {}
+    def validate_node_params(cls, params: dict) -> dict[str, ProcessParam]:
+        result: dict[str, ProcessParam] = {}
         for key, value in params.items():
             if not isinstance(value, ProcessParam):
                 result[key] = PlainProcessParam(value=value)

@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Any, Dict, Literal
+from typing import Any, Literal
 
 import pandas as pd
 import pydantic
@@ -13,7 +13,7 @@ class PandasDataFrameSerializer(Serializer):
     name: str = 'pandas.dataframe'
     version: str = '1'
     format: DataFrameFormat = 'csv'
-    options: Dict[str, Any] = pydantic.Field(default_factory=dict)  # type: ignore
+    options: dict[str, Any] = pydantic.Field(default_factory=dict)  # type: ignore
 
     def load(self, uri: Path):
         match self.format:

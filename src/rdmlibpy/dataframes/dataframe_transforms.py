@@ -1,5 +1,6 @@
 import datetime
-from typing import Any, Iterable, List, Literal, Mapping
+from collections.abc import Iterable, Mapping
+from typing import Any, Literal
 
 import numpy as np
 import pandas as pd
@@ -20,7 +21,7 @@ class DataFrameSetIndex(Transform):
     def run(
         self,
         source: pd.DataFrame,
-        index_var: None | str | List[str] = None,
+        index_var: None | str | list[str] = None,
     ):
         if index_var is None:
             return source
@@ -284,7 +285,7 @@ class DataFrameToXArray(Transform):
     name: str = 'dataframe.to_xarray'
     version: str = '1'
 
-    def run(self, source: pd.DataFrame, index: None | str | List[str] = None):
+    def run(self, source: pd.DataFrame, index: None | str | list[str] = None):
         if index is not None:
             return source.set_index(index).to_xarray()
         else:

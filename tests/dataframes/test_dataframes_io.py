@@ -6,12 +6,12 @@ import numpy as np
 import pandas as pd
 import pandas._testing as tm
 import pint_pandas
+from omegaconf import OmegaConf
 
 from rdmlibpy.base import PlainProcessParam, ProcessNode
 from rdmlibpy.dataframes import DataFrameFileCache, DataFrameReadCSV, DataFrameWriteCSV
 from rdmlibpy.dataframes.dataframes_io import quantify
 from rdmlibpy.process import DelegatedSource
-from omegaconf import OmegaConf
 
 
 class TestDataFrameReadCSV:

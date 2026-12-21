@@ -44,6 +44,9 @@ build-backend = "uv_build"
 # Prefer single quotes over double quotes.
 quote-style = "single"
 
+[tool.ruff.lint]
+ignore = ["C408"]
+
 [tool.black]
 skip-string-normalization = true
 
@@ -83,6 +86,3 @@ template = "angular"
 
 [tool.uv.sources]
 davislib = { git = "https://github.com/thaeber/davislib.git", tag = "v0.2.6" }
-
-
-

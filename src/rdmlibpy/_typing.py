@@ -1,11 +1,10 @@
 from __future__ import annotations
 
 import os
+from collections.abc import Iterator, Sequence
 from typing import (
     Any,
-    Iterator,
     Protocol,
-    Sequence,
     SupportsIndex,
     TypeVar,
     Union,

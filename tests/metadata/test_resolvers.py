@@ -1,10 +1,10 @@
 from typing import cast
+
 import numpy as np
+import pint
 import pytest
 
-from rdmlibpy.metadata import Metadata
-from rdmlibpy.metadata import resolvers
-import pint
+from rdmlibpy.metadata import Metadata, resolvers
 
 
 class TestMetaGetResolver:

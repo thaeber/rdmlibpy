@@ -1,15 +1,160 @@
 import pandas as pd
 import pint
 import pint_xarray
+import pytest
 import xarray as xr
 import xarray.testing
+from omegaconf import OmegaConf
 
+import rdmlibpy as rdm
 from rdmlibpy.base import PlainProcessParam, ProcessNode
 from rdmlibpy.process import DelegatedSource
 from rdmlibpy.xarrays import XArrayFileCache
-import rdmlibpy as rdm
+from rdmlibpy.xarrays.xarray_io import XArrayWriteCSV
 
 _ = pint_xarray.unit_registry
+
+
+def read_csv_header(path):
+    lines = path.read_text(encoding='utf-8').splitlines()
+    header = '\n'.join(line[2:] for line in lines if line.startswith('# '))
+    return OmegaConf.to_container(OmegaConf.create(header))
+
+
+class TestXArrayWriteCSV:
+    def test_dataset_with_units_and_nested_attributes(self, tmp_path):
+        source = xr.Dataset(
+            {'temperature': ('x', [1.5, 2.5]), 'quality': ('x', [3, 4])},
+            coords={'x': [10, 20], 'label': ('x', ['a', 'b'])},
+            attrs={'details': {'items': ['one', {'value': 2}]}},
+        )
+        source['x'].attrs['description'] = 'position'
+        source['label'].attrs['tags'] = ['first', 'second']
+        source['temperature'].attrs['sensor'] = {'model': 'A'}
+        source['quality'].attrs['description'] = 'quality'
+        source = source.pint.quantify({'temperature': 'kelvin', 'x': 'meter'})
+        original = source.copy(deep=True)
+        path = tmp_path / 'nested' / 'data.csv'
+
+        returned = XArrayWriteCSV(separator=';', decimal=',').run(
+            source, path, float_format='%.1f'
+        )
+
+        assert returned is source
+        xarray.testing.assert_identical(source, original)
+        header = read_csv_header(path)
+        assert header['attrs'] == {'details': {'items': ['one', {'value': 2}]}}
+        assert header['coords']['x'] == {'description': 'position', 'units': 'meter'}
+        assert header['coords']['label'] == {'tags': ['first', 'second']}
+        assert header['data_vars']['temperature'] == {
+            'sensor': {'model': 'A'},
+            'units': 'kelvin',
+        }
+        assert header['data_vars']['quality'] == {'description': 'quality'}
+        frame = pd.read_csv(path, comment='#', sep=';', decimal=',')
+        pd.testing.assert_frame_equal(
+            frame,
+            pd.DataFrame(
+                {
+                    'x': [10, 20],
+                    'temperature': [1.5, 2.5],
+                    'quality': [3, 4],
+                    'label': ['a', 'b'],
+                }
+            ),
+            check_like=True,
+        )
+
+    @pytest.mark.parametrize('name', ['measurement', None])
+    def test_dataarray(self, tmp_path, name):
+        source = xr.DataArray(
+            [1, 2],
+            dims='x',
+            coords={'x': ('x', [5, 6], {'nested': {'labels': ['a', 'b']}})},
+            name=name,
+            attrs={'info': {'values': [1, 2]}},
+        )
+        path = tmp_path / 'array.csv'
+
+        assert XArrayWriteCSV().run(source, path) is source
+
+        column = name if name is not None else 'unnamed'
+        header = read_csv_header(path)
+        assert header['coords']['x'] == {'nested': {'labels': ['a', 'b']}}
+        assert header['data_vars'][column] == {'info': {'values': [1, 2]}}
+        pd.testing.assert_frame_equal(
+            pd.read_csv(path, comment='#'), pd.DataFrame({'x': [5, 6], column: [1, 2]})
+        )
+
+    def test_dataarray_name_matching_coordinate(self, tmp_path):
+        source = xr.DataArray(
+            [1, 2], dims='x', coords={'x': [5, 6]}, name='x', attrs={'kind': 'data'}
+        )
+        path = tmp_path / 'array.csv'
+
+        XArrayWriteCSV().run(source, path)
+
+        assert read_csv_header(path)['data_vars']['_x'] == {'kind': 'data'}
+        pd.testing.assert_frame_equal(
+            pd.read_csv(path, comment='#'), pd.DataFrame({'x': [5, 6], '_x': [1, 2]})
+        )
+
+    def test_quantified_multidimensional_dataarray(self, tmp_path):
+        source = xr.DataArray(
+            [[1.25, 2.5], [3.75, 4.0]],
+            dims=('x', 'y'),
+            coords={'x': [1, 2], 'y': [10, 20]},
+            name='distance',
+            attrs={'details': {'labels': ['a', 'b']}},
+        ).pint.quantify('meter')
+        original = source.copy(deep=True)
+        path = tmp_path / 'array.csv'
+
+        assert XArrayWriteCSV().run(source, path) is source
+
+        xarray.testing.assert_identical(source, original)
+        assert read_csv_header(path)['data_vars']['distance'] == {
+            'details': {'labels': ['a', 'b']},
+            'units': 'meter',
+        }
+        pd.testing.assert_frame_equal(
+            pd.read_csv(path, comment='#'),
+            pd.DataFrame(
+                {
+                    'x': [1, 1, 2, 2],
+                    'y': [10, 20, 10, 20],
+                    'distance': [1.25, 2.5, 3.75, 4.0],
+                }
+            ),
+        )
+
+    def test_runtime_csv_options_override_writer_settings(self, tmp_path):
+        source = xr.Dataset({'value': ('x', [1.25, 2.5]), 'quality': ('x', [3, 4])})
+        path = tmp_path / 'data.csv'
+
+        XArrayWriteCSV(separator=';').run(
+            source, path, sep='|', index=False, float_format='%.1f'
+        )
+
+        rows = [
+            line for line in path.read_text().splitlines() if not line.startswith('#')
+        ]
+        assert rows == ['value|quality', '1.2|3', '2.5|4']
+
+    @pytest.mark.parametrize(
+        'source,expected',
+        [
+            (
+                xr.Dataset({'value': 42}, coords={'label': 'sample'}),
+                {'label': 'sample', 'value': 42},
+            ),
+            (xr.DataArray(42), {'unnamed': 42}),
+        ],
+    )
+    def test_scalar_values(self, tmp_path, source, expected):
+        path = tmp_path / 'scalar.csv'
+        XArrayWriteCSV().run(source, path)
+        assert pd.read_csv(path, comment='#').to_dict('records') == [expected]
 
 
 class TestXArrayFileCache:

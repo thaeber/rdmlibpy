@@ -2,7 +2,7 @@ from pathlib import Path
 from typing import Any, ClassVar
 
 from rdmlibpy.base import ProcessBase, ProcessNode
-from rdmlibpy.process import Cache, Loader, Writer, DelegatedSource
+from rdmlibpy.process import Cache, DelegatedSource, Loader, Writer
 
 
 class TestDelegatedSource:

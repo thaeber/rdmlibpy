@@ -1,4 +1,5 @@
-from typing import Any, Dict, Mapping
+from collections.abc import Mapping
+from typing import Any
 
 
 def flatten(mapping: Mapping[str, Any], sep: str = '.'):
@@ -16,7 +17,7 @@ def flatten(mapping: Mapping[str, Any], sep: str = '.'):
 
 
 def rebuild(mapping: Mapping[str, Any], sep: str = '.'):
-    def _insert_key(key: str, value: Any, current: Dict[str, Any]):
+    def _insert_key(key: str, value: Any, current: dict[str, Any]):
         index = key.find(sep)
         if index == -1:
             # final level
@@ -32,7 +33,7 @@ def rebuild(mapping: Mapping[str, Any], sep: str = '.'):
                 current[level] = dict()
             _insert_key(key[index + len(sep) :], value, current[level])
 
-    result: Dict[str, Any] = {}
+    result: dict[str, Any] = {}
     for key, value in mapping.items():
         _insert_key(key, value, result)
 

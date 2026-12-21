@@ -1,7 +1,8 @@
 import abc
 import os
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable, List
+from typing import Any
 
 from rdmlibpy.base import ProcessBase, ProcessNode
 
@@ -17,8 +18,8 @@ class DelegatedSource(ProcessBase):
 
 class Loader(ProcessBase):
     @staticmethod
-    def glob(source: str | os.PathLike | List[str | os.PathLike]):
-        if isinstance(source, List):
+    def glob(source: str | os.PathLike | list[str | os.PathLike]):
+        if isinstance(source, list):
             for item in source:
                 yield from Loader.glob(item)
         else:

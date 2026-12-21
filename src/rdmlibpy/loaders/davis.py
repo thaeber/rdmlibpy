@@ -1,6 +1,5 @@
 # %%
 from pathlib import Path
-from typing import Dict
 
 import davislib as dl
 import xarray as xr
@@ -18,7 +17,7 @@ class DavisImageSetLoader(Loader):
         source: FilePath,
         squeeze: bool = False,
         chunks: str = 'auto',
-        attributes: None | Dict[str, str] = None,
+        attributes: None | dict[str, str] = None,
     ):
         data = [
             self.open_image_set(

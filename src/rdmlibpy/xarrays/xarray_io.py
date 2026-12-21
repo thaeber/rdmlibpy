@@ -1,20 +1,25 @@
 import logging
+import textwrap
 from pathlib import Path
-from typing import Dict, List, Literal
+from typing import Literal
 
 import numpy as np
+import pandas as pd
 import pint
 import pint_xarray
 import pydantic
-from rdmlibpy.metadata.flattery import flatten, rebuild
 import xarray as xr
+from omegaconf import OmegaConf
+
+from rdmlibpy.metadata.flattery import flatten, rebuild
+from rdmlibpy.process import Writer
 
 from .._typing import FilePath
 from ..process import Cache
 
 logger = logging.getLogger(__name__)
 
-ParseDatesType = None | List[str] | Dict[str, List[str]]
+ParseDatesType = None | list[str] | dict[str, list[str]]
 
 _ = pint_xarray.unit_registry
 
@@ -34,6 +39,53 @@ class TimeEncoding(pydantic.BaseModel):
         '366_day',
     ] = 'proleptic_gregorian'
 
+class XArrayWriteCSV(Writer):
+    name: str = 'xarray.write.csv'
+    version: str = '1'
+
+    decimal: str = '.'
+    separator: str = ','
+
+    def run(self, source: xr.Dataset | xr.DataArray, filename: FilePath, **kwargs):
+        """Write values as CSV, preceded by YAML-commented xarray attributes.
+
+        The header groups attributes under ``attrs``, ``coords`` and
+        ``data_vars``. Unnamed DataArrays use ``unnamed``; names conflicting
+        with coordinates or dimensions are prefixed with underscores.
+        """
+        data = source.pint.dequantify()
+        if isinstance(data, xr.DataArray):
+            name = data.name
+            if name is None:
+                name = 'unnamed'
+            while name in data.coords or name in data.dims:
+                name = f'_{name}'
+            data = data.to_dataset(name=name)
+
+        metadata = {
+            'attrs': data.attrs,
+            'coords': {name: data[name].attrs for name in data.coords},
+            'data_vars': {name: data[name].attrs for name in data.data_vars},
+        }
+        header = OmegaConf.to_yaml(OmegaConf.create(metadata))
+        options = {'sep': self.separator, 'decimal': self.decimal} | kwargs
+        if data.dims:
+            frame = data.to_dataframe()
+        else:
+            frame = pd.DataFrame(
+                {
+                    name: [variable.values.item()]
+                    for name, variable in data.variables.items()
+                }
+            )
+            options.setdefault('index', False)
+
+        filename = self.ensure_path(filename)
+        with open(filename, 'w', encoding='utf-8', newline='\n') as buffer:
+            buffer.write(textwrap.indent(header, '# '))
+            frame.to_csv(buffer, **options)
+
+        return source
 
 class XArrayFileCache(Cache):
     name: str = 'xarray.cache'

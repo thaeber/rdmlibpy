@@ -7,13 +7,15 @@ import pytest
 import xarray as xr
 
 from rdmlibpy.xarrays import XArrayAttributes, XArrayUnits
-from rdmlibpy.xarrays.xarray_transforms import XArraySqueeze
-from rdmlibpy.xarrays.xarray_transforms import XArrayStatisticsMean
-from rdmlibpy.xarrays.xarray_transforms import XArrayAffineTransform
-from rdmlibpy.xarrays.xarray_transforms import XArrayAssign
-from rdmlibpy.xarrays.xarray_transforms import XArraySwapDims
-from rdmlibpy.xarrays.xarray_transforms import XArrayMerge
-from rdmlibpy.xarrays.xarray_transforms import XArraySetCoords
+from rdmlibpy.xarrays.xarray_transforms import (
+    XArrayAffineTransform,
+    XArrayAssign,
+    XArrayMerge,
+    XArraySetCoords,
+    XArraySqueeze,
+    XArrayStatisticsMean,
+    XArraySwapDims,
+)
 
 _ = pint_xarray.unit_registry
 

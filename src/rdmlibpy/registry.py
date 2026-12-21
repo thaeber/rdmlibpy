@@ -1,8 +1,7 @@
-from typing import Dict
 
 from .process import ProcessBase
 
-_registry: Dict[str, ProcessBase] = {}
+_registry: dict[str, ProcessBase] = {}
 
 
 def register(runner: ProcessBase):

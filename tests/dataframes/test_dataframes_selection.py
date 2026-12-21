@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from rdmlibpy.loaders import ChannelTCLoggerLoader
 from rdmlibpy.dataframes import SelectColumns, SelectTimespan
+from rdmlibpy.loaders import ChannelTCLoggerLoader
 
 
 class TestSelectColumns:

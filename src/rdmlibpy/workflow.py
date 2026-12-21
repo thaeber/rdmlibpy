@@ -1,14 +1,15 @@
 from __future__ import annotations
 
 from collections import deque
-from typing import Any, Dict, Mapping, Optional, Sequence, Tuple, cast
+from collections.abc import Mapping, Sequence
+from typing import Any, cast
 
 from . import base
+from .metadata import Metadata, MetadataNode
 from .registry import get_runner
-from .metadata import MetadataNode, Metadata
 
 PlainProcessDescriptorType = str | base.ProcessBase
-PlainProcessWithParamsDescriptorType = Tuple[PlainProcessDescriptorType, Dict[str, Any]]
+PlainProcessWithParamsDescriptorType = tuple[PlainProcessDescriptorType, dict[str, Any]]
 ProcessDescriptorType = (
     Mapping[str, Any]
     | MetadataNode
@@ -37,7 +38,7 @@ class Workflow:
 
     @staticmethod
     def _create(
-        parent: Optional[base.ProcessNode], descriptor: WorkflowDescriptorType
+        parent: base.ProcessNode | None, descriptor: WorkflowDescriptorType
     ) -> base.ProcessNode:
         match descriptor:
             case base.ProcessBase() as process:
@@ -70,7 +71,7 @@ class Workflow:
                 )
 
     @staticmethod
-    def _create_params(**kwargs) -> Dict[str, base.ProcessParam]:
+    def _create_params(**kwargs) -> dict[str, base.ProcessParam]:
         params = {}
         for key, value in kwargs.items():
             if key.startswith('$'):
@@ -84,7 +85,7 @@ class Workflow:
 
     @staticmethod
     def _create_process_from_mapping(
-        parent: Optional[base.ProcessNode], process: Mapping[str, Any]
+        parent: base.ProcessNode | None, process: Mapping[str, Any]
     ) -> base.ProcessNode:
         # create a single process node from the descriptor (mapping)
         RUN_KEY = 'run'
@@ -114,7 +115,7 @@ class Workflow:
 
     @staticmethod
     def _create_sequence(
-        parent: Optional[base.ProcessNode], sequence: Sequence[WorkflowDescriptorType]
+        parent: base.ProcessNode | None, sequence: Sequence[WorkflowDescriptorType]
     ) -> base.ProcessNode:
         # create the process sequence and return the last process in the chain
         # (each process holds a reference to the previous/parent process in the chain)

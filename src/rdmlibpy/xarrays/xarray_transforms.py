@@ -1,10 +1,11 @@
-from typing import List, Literal, Mapping, Optional
+from collections.abc import Mapping
+from typing import Literal
 
 import numpy as np
 import pint_xarray
-import xarray as xr
 import scipy.ndimage
 import skimage.transform
+import xarray as xr
 from omegaconf import OmegaConf
 
 from ..process import Transform
@@ -254,7 +255,7 @@ class XArrayAffineTransform(XArrayTransform):
     def transform_image(
         self,
         image: xr.DataArray | xr.Dataset,
-        transform: Optional[skimage.transform.AffineTransform] = None,
+        transform: skimage.transform.AffineTransform | None = None,
         dims=('y', 'x'),
     ) -> xr.DataArray:
         new_x = transform([[x, 0] for x in image.x]).T[0]
@@ -315,7 +316,7 @@ class XArraySetCoords(XArrayTransform):
     name: str = 'xarray.set_coords'
     version: str = '1'
 
-    def run(self, source: xr.Dataset, coords: str | List[str]):
+    def run(self, source: xr.Dataset, coords: str | list[str]):
         with self.keep_attrs():
             return source.set_coords(coords)
 
@@ -325,7 +326,7 @@ class XArrayMerge(XArrayTransform):
     version: str = '1'
 
     interpolate: bool = False
-    interpolate_on: Optional[str] = None
+    interpolate_on: str | None = None
     combine_attrs: Literal['drop', 'identical', 'no_conflicts', 'override'] = 'override'
 
     def run(self, source: xr.Dataset, other: xr.Dataset | xr.DataArray):
