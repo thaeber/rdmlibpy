@@ -1,4 +1,11 @@
 <!-- insertion marker -->
+<a name="v0.2.29"></a>
+
+## [v0.2.29](https://github.com/thaeber/rdmlibpy/compare/v0.2.28...v0.2.29) (2026-12-21)
+
+### Features
+
+- Implement XArrayWriteCSV process ([7bb480f](https://github.com/thaeber/rdmlibpy/commit/7bb480f2120b8f6109461648747c1e852ed79f94))
 
 <a name="v0.2.28"></a>
 
