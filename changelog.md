@@ -1,4 +1,16 @@
 <!-- insertion marker -->
+<a name="v0.2.30"></a>
+
+## [v0.2.30](https://github.com/thaeber/rdmlibpy/compare/v0.2.29...v0.2.30) (2026-12-22)
+
+### Bug Fixes
+
+- Register XArrayWriteCSV process ([6b4fef8](https://github.com/thaeber/rdmlibpy/commit/6b4fef8f15cc2893d0003ec85662662b24d0c59d))
+
+### Build
+
+- Limit to `watchdog<7` due to a pattern matching regression on macos with python 3.14 ([5a0438b](https://github.com/thaeber/rdmlibpy/commit/5a0438b9438b2159a4aedd0cff586af9c57b9ac3))
+
 <a name="v0.2.29"></a>
 
 ## [v0.2.29](https://github.com/thaeber/rdmlibpy/compare/v0.2.28...v0.2.29) (2026-12-21)

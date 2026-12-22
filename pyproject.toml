@@ -1,6 +1,6 @@
 [project]
 name = "rdmlibpy"
-version = "0.2.29"
+version = "0.2.30"
 description = ""
 readme = "README.md"
 authors = [
@@ -52,7 +52,7 @@ ignore = ["C408"]
 skip-string-normalization = true
 
 [tool.bumpversion]
-current_version = "0.2.29"
+current_version = "0.2.30"
 parse = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)"
 serialize = ["{major}.{minor}.{patch}"]
 search = "{current_version}"

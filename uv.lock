@@ -1949,7 +1949,6 @@ dependencies = [
     { name = "python-dateutil" },
     { name = "scikit-image" },
     { name = "tables" },
-    { name = "watchdog" },
     { name = "xarray" },
 ]
 
@@ -1962,6 +1961,7 @@ dev = [
     { name = "pytest" },
     { name = "pytest-testmon" },
     { name = "pytest-watcher" },
+    { name = "watchdog" },
 ]
 
 [package.metadata]
@@ -1980,7 +1980,6 @@ requires-dist = [
     { name = "python-dateutil", specifier = ">=4.0.0" },
     { name = "scikit-image", specifier = ">=0.26.0" },
     { name = "tables", specifier = ">=3.11.1" },
-    { name = "watchdog", specifier = "<7" },
     { name = "xarray", specifier = ">=2026.12.0" },
 ]
 
@@ -1993,6 +1992,7 @@ dev = [
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-testmon", specifier = ">=2.4.2" },
     { name = "pytest-watcher", specifier = ">=0.6.3" },
+    { name = "watchdog", specifier = "<7" },
 ]
 
 [[package]]
