@@ -1,5 +1,5 @@
 from ..registry import register
-from .xarray_io import XArrayFileCache
+from .xarray_io import XArrayFileCache, XArrayWriteCSV
 from .xarray_selection import (
     XArraySelectIndexRange,
     XArraySelectRange,
@@ -42,3 +42,4 @@ register(XArrayStatisticsMean())
 register(XArraySwapDims())
 register(XArrayUnits())
 register(XArrayUnitsDequantify())
+register(XArrayWriteCSV())
